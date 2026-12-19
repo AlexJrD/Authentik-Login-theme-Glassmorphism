@@ -4,6 +4,33 @@ All notable changes to this theme are documented in this file.
 
 Format: [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [V4.1.0] — 2026-12-19 (mobile layout of the user settings and admin interface)
+
+### Fixed
+
+- **User settings on phones (fields squeezed / cut)**: the vertical tabs (User details,
+  Sessions, Consent, Credentials, Connected services) took half of the screen and every
+  form row kept its 150px label column, leaving the inputs about 30px wide. Below 768px
+  the tabs now sit above the content on several rows (all five visible down to 320px),
+  labels are above the fields and inputs are full width.
+- **Tables (sessions, consents, MFA devices, admin lists)**: compact cells, words are no
+  longer cut in the middle, the Actions column stays reachable (horizontal scroll inside
+  the table only when really needed, never on the whole page).
+- **Admin interface on phones**: the page header (title + "User interface" button, bell,
+  settings, user menu) overflowed the screen (page 600px wide on a 390px display); it now
+  wraps on a second line. Toolbars and search fields are full width with buttons wrapping.
+- Modals and side drawers never exceed the viewport width.
+
+### Notes
+
+- Everything is contained in one block at the end of `theme.css`, delimited by
+  `MOBILE-FIX-START` / `MOBILE-FIX-END`, and wrapped in `@media (max-width: 768px)`:
+  desktop rendering is unchanged. Delete the block to roll back.
+- Checked with the page emulated at 320, 360, 390, 412 and 600px on 17 screens
+  (user library and settings, 15 admin pages, login flow): no horizontal page overflow.
+
+---
+
 ## [V4.0.1] — 2026-10-20 (fixes after testing on Authentik 2026.8.4)
 
 ### Fixed
