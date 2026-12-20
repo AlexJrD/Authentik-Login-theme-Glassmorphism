@@ -1,4 +1,4 @@
-/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.1.0 (Authentik 2026.8.x) ===== */
+/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.1.1 (Authentik 2026.8.x) ===== */
 
 /*
    Glassmorphism theme for Authentik.
@@ -1944,3 +1944,17 @@ ak-interface-admin::part(brand) {
   :host(ak-page-navbar) .items.primary, :host(ak-page-navbar) h1.page-title { max-width:100% !important; }
 }
 /* MOBILE-FIX-END */
+
+/* LIBRARY-GRID-START (V4.1.1) — bibliothèque mobile : grille d'icônes au lieu de la liste. Supprimer ce bloc pour revenir en arrière. */
+@media (max-width: 768px) {
+  ul.app-group-rows { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:14px 6px !important; padding:4px 0 8px !important; margin:0 !important; list-style:none !important; }
+  ul.app-group-rows li.app-row { display:block !important; grid-column:auto !important; grid-row:auto !important; width:auto !important; max-width:none !important; height:auto !important; min-width:0 !important; padding:0 !important; margin:0 !important; border:0 !important; background:none !important; }
+  ul.app-group-rows li.app-row .pf-c-dropdown { display:none !important; }
+  ul.app-group-rows a.app-row-link { display:flex !important; flex-direction:column !important; align-items:center !important; gap:6px !important; padding:6px 2px !important; text-align:center !important; text-decoration:none !important; min-width:0 !important; border-radius:12px; }
+  ul.app-group-rows a.app-row-link ak-app-icon { display:block !important; width:52px !important; height:52px !important; flex:none !important; }
+  ul.app-group-rows a.app-row-link .row-text { display:block !important; width:100% !important; min-width:0 !important; }
+  ul.app-group-rows a.app-row-link .row-title { display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font-size:10.5px !important; line-height:1.25 !important; white-space:normal !important; overflow-wrap:break-word; text-align:center !important; }
+  ul.app-group-rows a.app-row-link .row-description { display:none !important; }
+  :host-context(a.app-row-link) img.icon { width:46px !important; height:46px !important; max-width:none !important; max-height:none !important; object-fit:contain !important; }
+}
+/* LIBRARY-GRID-END */

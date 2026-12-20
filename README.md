@@ -2,13 +2,13 @@
 
 A custom **glassmorphism** login theme for [Authentik](https://goauthentik.io/).
 
-> ✅ **V4.1.0** — Rebuilt for **Authentik 2026.8.x**, tested on **Authentik 2026.8.4** — desktop, tablet and mobile
+> ✅ **V4.1.1** — Rebuilt for **Authentik 2026.8.x**, tested on **Authentik 2026.8.4** — desktop, tablet and mobile
 >
 > Forked from the original [VULGA01/Authentik-Login-theme-Glassmorphism](https://github.com/VULGA01/Authentik-Login-theme-Glassmorphism) (tested on 2025.10.3) and updated for the new Shadow DOM architecture introduced in Authentik 2026.x.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Authentik version](https://img.shields.io/badge/Authentik-2026.8.4-orange)
-![Version](https://img.shields.io/badge/version-V4.1.0-blue)
+![Version](https://img.shields.io/badge/version-V4.1.1-blue)
 
 ## 📸 Previews
 
@@ -57,14 +57,14 @@ A custom **glassmorphism** login theme for [Authentik](https://goauthentik.io/).
 
 | Authentik version | Status | Notes |
 |---|---|---|
-| **2026.8.4** | ✅ Fully tested | This fork — V4.1.0 |
+| **2026.8.4** | ✅ Fully tested | This fork — V4.1.1 |
 | 2026.8.x (other patch) | 🟢 Supported | Same frontend |
 | 2026.5.x | 🟢 Likely OK | Same flow executor grid |
 | 2026.2.x | 🟡 Use V3.1.3 (tag/commit `98e26aa`) | Older executor layout |
 | 2025.10.3 | 🟡 Use V3.0 from [original repo](https://github.com/VULGA01/Authentik-Login-theme-Glassmorphism) | Older DOM structure |
 | ≤ 2025.x earlier | 🟡 Use V3.0 from [original repo](https://github.com/VULGA01/Authentik-Login-theme-Glassmorphism) | Older DOM structure |
 
-## ✨ Features (V4.1.0)
+## ✨ Features (V4.1.1)
 
 - **Modern glassmorphism design** — `backdrop-filter` blur, semi-transparent glass cards, elegant shadows.
 - **Full responsiveness** — Optimized for desktop, tablet, and mobile (including iOS quirks).

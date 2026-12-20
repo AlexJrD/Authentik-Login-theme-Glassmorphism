@@ -4,6 +4,20 @@ All notable changes to this theme are documented in this file.
 
 Format: [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [V4.1.1] — 2026-12-20 (mobile app library as an icon grid)
+
+### Changed
+
+- **Application library on phones**: the one-app-per-row list (about 2,800px tall with 46 apps,
+  Home Assistant at the very bottom) is now a 4-column grid of icons with the name on at most
+  two lines. Same groups and titles, no more endless scrolling. Below 768px only; the desktop
+  card layout is untouched.
+- Grid rules live in a dedicated `LIBRARY-GRID-START` / `LIBRARY-GRID-END` block at the end of
+  `theme.css`. Delete the block to get the list back.
+- The per-app "⋮" menu of the list rows is hidden in the grid (use the desktop view for it).
+
+---
+
 ## [V4.1.0] — 2026-12-19 (mobile layout of the user settings and admin interface)
 
 ### Fixed
