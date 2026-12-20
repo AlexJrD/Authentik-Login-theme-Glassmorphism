@@ -4,6 +4,16 @@ All notable changes to this theme are documented in this file.
 
 Format: [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [V4.2.2] — 2026-12-20 (mobile user tables use the full width)
+
+### Changed
+
+- Sessions, Consent, MFA devices and Tokens cards on phones are now laid out on 2 columns
+  (e.g. Last used | Expires, Name | Type), long fields (IP, Permissions, Identifier) span the
+  full row. The content no longer hugs the left edge.
+
+---
+
 ## [V4.2.1] — 2026-12-20 (CSS consolidation, no visual change)
 
 ### Changed

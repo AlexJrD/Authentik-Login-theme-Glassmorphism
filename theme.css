@@ -1,4 +1,4 @@
-/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.2.1 (Authentik 2026.8.x) ===== */
+/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.2.2 (Authentik 2026.8.x) ===== */
 
 /*
    Glassmorphism theme for Authentik.
@@ -1913,7 +1913,7 @@ ak-interface-admin::part(brand) {
     }
 }
 
-/* MOBILE-FIX-START (V4.2.0) — affichage mobile : onglets, formulaires, tables, cartes des paramètres, barres d'outils, en-tête admin, modales. Supprimer ce bloc pour revenir en arrière. */
+/* MOBILE-FIX-START (V4.2.2) — affichage mobile : onglets, formulaires, tables, cartes des paramètres, barres d'outils, en-tête admin, modales. Supprimer ce bloc pour revenir en arrière. */
 @media (max-width: 768px) {
   /* --- Onglets (paramètres utilisateur) : boutons en grille 2 colonnes, pleine largeur --- */
   :host(ak-tabs) { display:flex !important; flex-direction:column !important; grid-template-columns:none !important; width:100% !important; min-width:0 !important; }
@@ -1963,6 +1963,11 @@ ak-interface-admin::part(brand) {
   :host(ak-user-settings-mfa) .pf-c-table tbody tr > td:nth-child(4)::before { content:"Created at"; }
   :host(ak-user-settings-mfa) .pf-c-table tbody tr > td:nth-child(5)::before { content:"Last used at"; }
   :host(ak-user-token-list) .pf-c-table tbody tr > td:nth-child(3)::before { content:"Identifier"; }
+
+  /* Cartes sur 2 colonnes pour exploiter toute la largeur (le texte long passe sur toute la ligne) */
+  :host(:is(ak-user-session-list,ak-user-consent-list,ak-user-settings-mfa,ak-user-token-list)) .pf-c-table tbody tr { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; column-gap:16px !important; row-gap:4px !important; padding:12px 14px 12px 44px !important; }
+  :host(ak-user-settings-mfa) .pf-c-table tbody tr, :host(ak-user-token-list) .pf-c-table tbody tr { padding-right:48px !important; }
+  :host(ak-user-session-list) .pf-c-table tbody tr > td:nth-child(2), :host(ak-user-consent-list) .pf-c-table tbody tr > td:nth-child(4), :host(ak-user-token-list) .pf-c-table tbody tr > td:nth-child(3) { grid-column:1 / -1 !important; }
 
   /* --- Barres d'outils / recherche : pleine largeur, boutons à la ligne --- */
   .pf-c-toolbar { width:100% !important; max-width:100% !important; box-sizing:border-box !important; }
