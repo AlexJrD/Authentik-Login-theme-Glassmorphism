@@ -4,6 +4,24 @@ All notable changes to this theme are documented in this file.
 
 Format: [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [V4.2.1] — 2026-12-20 (CSS consolidation, no visual change)
+
+### Changed
+
+- The three top-level `:root` blocks (easy customization, forced dark palette, PatternFly /
+  Authentik variables) are merged into a single `:root` block in section 0.
+- Table of contents and a note on the deliberate use of `!important` added at the top of `theme.css`.
+
+### Verified
+
+- Same 254 rules in the same order, same 143 custom properties and values; computed styles of
+  all custom properties identical before/after in the browser. Desktop checked after publishing.
+- Kept on purpose: `!important` everywhere it was (needed to override Authentik shadow-root
+  styles); `ak-user-settings-mfa .pf-c-card` appears in 2 rules because they layer different
+  properties (border/blur, then transparent background).
+
+---
+
 ## [V4.2.0] — 2026-12-20 (mobile settings tabs and tables, CSS clean-up)
 
 ### Changed

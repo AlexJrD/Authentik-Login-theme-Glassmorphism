@@ -1,4 +1,4 @@
-/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.2.0 (Authentik 2026.8.x) ===== */
+/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.2.1 (Authentik 2026.8.x) ===== */
 
 /*
    Glassmorphism theme for Authentik.
@@ -51,6 +51,19 @@
        interface is left untouched.
 */
 
+/*
+   TABLE OF CONTENTS (search for the "N." banners)
+     0. Easy customization + ALL :root variables (palette, PatternFly, form controls)
+     1. Force dark palette          2. PatternFly / Authentik variables
+     3. Background                  4. Login layout
+     5. Login card content          6. Static pages
+     7. User interface (dashboard / library / settings)
+     8. Admin interface             9. Responsive (+ MOBILE-FIX, LIBRARY-GRID blocks)
+   NOTE: !important is deliberate on most declarations (Authentik web components ship their own
+   shadow-root styles that must be overridden); do not strip it.
+*/
+
+
 
 /* ========================================================================== */
 /* 0. EASY CUSTOMIZATION                                                      */
@@ -94,14 +107,8 @@
     --glass-text: #ffffff;
     --glass-text-muted: rgba(255, 255, 255, 0.72);
     --glass-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-}
 
-
-/* ========================================================================== */
-/* 1. FORCE DARK PALETTE (inherits into every shadow root)                    */
-/* ========================================================================== */
-
-:root {
+    /* --- Forced dark palette (inherits into every shadow root) --- */
     --pf-global--palette--black-50: oklab(0.9067 -0 0) !important;
     --pf-global--palette--black-100: oklab(0.8292 -0.0007 -0.0016) !important;
     --pf-global--palette--black-200: oklab(0.7407 -0.0007 -0.0017) !important;
@@ -172,14 +179,8 @@
 
     /* Native controls (scrollbars, date pickers, select popups) in dark mode */
     color-scheme: dark !important;
-}
 
-
-/* ========================================================================== */
-/* 2. PATTERNFLY / AUTHENTIK VARIABLES (inherit through shadow boundaries)    */
-/* ========================================================================== */
-
-:root {
+    /* --- PatternFly / Authentik variables (inherit through shadow boundaries) --- */
     /* Form controls */
     --pf-c-form-control--BackgroundColor: var(--glass-control-bg);
     --pf-c-form-control--Color: var(--glass-text);
@@ -250,6 +251,20 @@
     --sb-thumb: rgba(255, 255, 255, 0.28);
     --sb-thumb-hover: rgba(255, 255, 255, 0.42);
 }
+
+
+/* ========================================================================== */
+/* 1. FORCE DARK PALETTE (inherits into every shadow root)                    */
+/* ========================================================================== */
+
+/* (variables merged into the single :root block of section 0) */
+
+
+/* ========================================================================== */
+/* 2. PATTERNFLY / AUTHENTIK VARIABLES (inherit through shadow boundaries)    */
+/* ========================================================================== */
+
+/* (variables merged into the single :root block of section 0) */
 
 *::-webkit-scrollbar {
     width: 10px;
