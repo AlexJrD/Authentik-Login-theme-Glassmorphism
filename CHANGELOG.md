@@ -4,6 +4,24 @@ All notable changes to this theme are documented in this file.
 
 Format: [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [V4.3.0] — 2026-12-20 (Agents tab themed)
+
+### Added
+
+- **Agents tab** (user interface, `ak-user-agents-page` / `ak-user-agent-list` / `ak-user-agent-form`):
+  glass card, transparent table/toolbar/pagination, glass buttons with the accent colour on
+  *Create Agent* and a muted red *Delete*, glass *Create Agent* modal (scoped to this page only,
+  other modals untouched), styled form fields.
+- Mobile: agent rows become cards (Name | Expires, actions top right), like the other settings lists.
+- All in a dedicated `AGENTS-START` / `AGENTS-END` block before section 8. Delete the block to revert.
+
+### Verified
+
+- No existing rule changed (258 rules before, 292 after, 0 removed, 34 added, all agent-related).
+- Mobile checked on the empty state only (no agent exists yet); populated rows not yet checked.
+
+---
+
 ## [V4.2.2] — 2026-12-20 (mobile user tables use the full width)
 
 ### Changed

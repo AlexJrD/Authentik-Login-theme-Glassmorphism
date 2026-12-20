@@ -1,4 +1,4 @@
-/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.2.2 (Authentik 2026.8.x) ===== */
+/* ===== AUTHENTIK GLASSMORPHISM THEME - V4.3.0 (Authentik 2026.8.x) ===== */
 
 /*
    Glassmorphism theme for Authentik.
@@ -57,7 +57,7 @@
      1. Force dark palette          2. PatternFly / Authentik variables
      3. Background                  4. Login layout
      5. Login card content          6. Static pages
-     7. User interface (dashboard / library / settings)
+     7. User interface (dashboard / library / settings / Agents tab: AGENTS block)
      8. Admin interface             9. Responsive (+ MOBILE-FIX, LIBRARY-GRID blocks)
    NOTE: !important is deliberate on most declarations (Authentik web components ship their own
    shadow-root styles that must be overridden); do not strip it.
@@ -1766,6 +1766,100 @@ pf-tooltip {
     --pf-v5-c-tooltip__content--Color: var(--glass-text);
 }
 
+
+/* AGENTS-START (V4.3.0) — onglet « Agents » de l'interface utilisateur (ak-user-agents-page / ak-user-agent-list / ak-user-agent-form). Supprimer ce bloc pour revenir en arrière. */
+:host(ak-user-agents-page) .pf-c-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 20px !important;
+    -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
+    backdrop-filter: blur(20px) saturate(130%) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    color: var(--glass-text) !important;
+    overflow: hidden !important;
+}
+:host(ak-user-agents-page) .pf-c-card__title { font-size: 18px !important; font-weight: 600 !important; }
+:host(ak-user-agents-page) .pf-c-card__body p { opacity: 0.8 !important; }
+
+:host(ak-user-agent-list) .pf-c-table,
+:host(ak-user-agent-list) .pf-c-table tr,
+:host(ak-user-agent-list) .pf-c-toolbar,
+:host(ak-user-agent-list) .pf-c-pagination,
+:host(ak-user-agent-list) .pf-c-card {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+:host(ak-user-agent-list) .pf-c-table tbody td,
+:host(ak-user-agent-list) .pf-c-table thead th { border-bottom-color: rgba(255, 255, 255, 0.1) !important; color: var(--glass-text) !important; }
+:host(ak-user-agent-list) .pf-c-table tbody tr:hover { background: rgba(255, 255, 255, 0.05) !important; }
+:host(ak-user-agent-list) .pf-c-pagination { border-top: 1px solid rgba(255, 255, 255, 0.1) !important; }
+
+/* Boutons : secondaires en verre, « Create Agent » avec la couleur d'accent, « Delete » rouge discret */
+:host(ak-user-agent-list) .pf-c-toolbar .pf-c-button,
+:host(ak-user-agent-list) .pf-c-button.pf-m-secondary,
+:host(ak-user-agent-list) .pf-c-button.pf-m-plain {
+    color: var(--glass-text) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+}
+:host(ak-user-agent-list) .pf-c-toolbar .pf-c-button.pf-m-primary {
+    background: rgba(59, 156, 255, 0.25) !important;
+    border-color: var(--ak-accent) !important;
+}
+:host(ak-user-agent-list) .pf-c-toolbar .pf-c-button.pf-m-danger { background: rgba(220, 60, 60, 0.18) !important; border-color: rgba(220, 60, 60, 0.5) !important; }
+:host(ak-user-agent-list) .pf-c-toolbar .pf-c-button:hover,
+:host(ak-user-agent-list) .pf-c-button.pf-m-secondary:hover { background: rgba(255, 255, 255, 0.2) !important; }
+:host(ak-user-agent-list) .pf-c-toolbar .pf-c-button.pf-m-primary:hover { background: rgba(59, 156, 255, 0.4) !important; }
+:host(ak-user-agent-list) .pf-c-button::after,
+:host(ak-user-agent-list) ak-spinner-button button.pf-c-button::after { border: none !important; }
+:host(ak-user-agent-list) .pf-c-toolbar .pf-c-button:disabled { opacity: 0.5 !important; }
+
+:host(ak-user-agent-list) .pf-c-table thead,
+:host(ak-user-agent-list) .pf-c-table thead th { background: transparent !important; background-color: transparent !important; }
+
+/* Fenêtre « Create Agent » (uniquement depuis la page Agents) */
+:host-context(ak-user-agents-page) .pf-c-modal-box {
+    background: rgba(20, 24, 38, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 20px !important;
+    -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55) !important;
+    color: var(--glass-text) !important;
+}
+:host-context(ak-user-agents-page) .pf-c-backdrop { background: rgba(0, 0, 0, 0.55) !important; }
+:host-context(ak-user-agents-page) .pf-c-modal-box .pf-c-button.pf-m-primary { background: rgba(59, 156, 255, 0.25) !important; border: 1px solid var(--ak-accent) !important; border-radius: 8px !important; color: var(--glass-text) !important; }
+:host-context(ak-user-agents-page) .pf-c-modal-box .pf-c-button.pf-m-secondary,
+:host-context(ak-user-agents-page) .pf-c-modal-box .pf-c-button.pf-m-link { color: var(--glass-text) !important; }
+:host(ak-user-agent-form) .pf-c-form-control,
+:host(ak-user-agent-form) input { color: var(--glass-text) !important; background-color: rgba(255, 255, 255, 0.08) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; border-radius: 8px !important; padding-left: 10px !important; }
+:host(ak-user-agent-form) .pf-c-form__helper-text,
+:host(ak-user-agent-form) .pf-c-form__label-text { color: var(--glass-text) !important; opacity: 0.85 !important; }
+
+/* Mobile : cartes comme les autres listes (libellés par ::before) */
+@media (max-width: 768px) {
+  :host(ak-user-agents-page) .pf-c-page__main-section { padding: 8px !important; }
+  :host(ak-user-agent-list) .pf-c-table,
+  :host(ak-user-agent-list) .pf-c-table tbody,
+  :host(ak-user-agent-list) .pf-c-table tbody tr,
+  :host(ak-user-agent-list) .pf-c-table tbody td { display:block !important; width:auto !important; max-width:100% !important; box-sizing:border-box !important; }
+  :host(ak-user-agent-list) .pf-c-table thead { display:none !important; }
+  :host(ak-user-agent-list) .pf-c-table tbody tr { position:relative !important; display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; column-gap:16px !important; row-gap:4px !important; padding:12px 48px 12px 44px !important; border-bottom:1px solid rgba(255,255,255,.12) !important; }
+  :host(ak-user-agent-list) .pf-c-table tbody td { padding:3px 0 !important; min-width:0 !important; font-size:13px !important; line-height:1.35 !important; border:0 !important; overflow-wrap:anywhere !important; }
+  :host(ak-user-agent-list) .pf-c-table tbody td::before { display:block; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; opacity:.6; margin-bottom:1px; }
+  :host(ak-user-agent-list) .pf-c-table tbody td.pf-c-table__check { position:absolute !important; left:12px !important; top:12px !important; padding:0 !important; width:auto !important; }
+  :host(ak-user-agent-list) .pf-c-table tbody td.pf-c-table__action, :host(ak-user-agent-list) .pf-c-table tbody tr > td:last-child:not(:nth-child(-n+3)) { position:absolute !important; right:8px !important; top:8px !important; padding:0 !important; width:auto !important; }
+  :host(ak-user-agent-list) .pf-c-table tbody td.pf-c-table__toggle { display:none !important; }
+  :host(ak-user-agent-list) .pf-c-table tbody tr > td:nth-child(2)::before { content:"Name"; }
+  :host(ak-user-agent-list) .pf-c-table tbody tr > td:nth-child(3)::before { content:"Expires"; }
+  :host(ak-user-agent-list) .pf-c-table tbody td.pf-c-table__action::before { content:none !important; }
+  :host(ak-user-agent-list) .pf-c-table tbody tr:has(.pf-l-bullseye) { display:block !important; padding:12px !important; }
+}
+/* AGENTS-END */
 
 /* ========================================================================== */
 /* 8. ADMIN INTERFACE: keep it opaque & readable                              */
