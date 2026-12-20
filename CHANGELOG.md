@@ -4,6 +4,25 @@ All notable changes to this theme are documented in this file.
 
 Format: [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 
+## [V4.2.0] — 2026-12-20 (mobile settings tabs and tables, CSS clean-up)
+
+### Changed
+
+- **User settings tabs on phones** (User details, Sessions, Consent, Credentials, Connected
+  services): the menu now spans the full width as a 2-column grid of buttons, the current tab
+  highlighted in blue, the last odd tab on a full row.
+- **Sessions, Consent, MFA devices and Tokens tables on phones**: one card per row with the
+  column label above each value, checkbox on the left and actions at the top right. Nothing is
+  cut off and no horizontal scrolling is needed. Admin tables keep the compact layout with
+  readable headers (sort icons no longer truncate them).
+
+### Fixed / cleaned
+
+- `MOBILE-FIX` block rewritten: duplicate rules merged (admin header, header tools groups),
+  tab rules consolidated. Block is now `V4.2.0`.
+
+---
+
 ## [V4.1.1] — 2026-12-20 (mobile app library as an icon grid)
 
 ### Changed
